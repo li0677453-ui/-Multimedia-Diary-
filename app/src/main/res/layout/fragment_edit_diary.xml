@@ -7,7 +7,7 @@
     android:padding="16dp"
     android:background="#FFFFFF">
 
-    <!-- 1. 标题输入框 (ID必须是 etTitle) -->
+    <!-- 1. 标题输入框 -->
     <EditText
         android:id="@+id/etTitle"
         android:layout_width="match_parent"
@@ -19,36 +19,89 @@
         android:padding="8dp"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 2. 日期显示 (ID必须是 tvDate) -->
+    <!-- 2. 日期显示 -->
     <TextView
         android:id="@+id/tvDate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="2025-12-25"
+        android:text="2025-12-25 12:00"
         android:textColor="#888888"
         android:layout_marginTop="4dp"
+        android:paddingStart="8dp"
         app:layout_constraintTop_toBottomOf="@+id/etTitle"
         app:layout_constraintStart_toStartOf="parent"/>
 
-    <!-- 3. 内容输入框 (ID必须是 etContent) -->
+    <!-- 3. 内容输入框 -->
     <EditText
         android:id="@+id/etContent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:hint="写点什么..."
+        android:hint="写点什么吧..."
         android:gravity="top|start"
         android:background="@android:color/transparent"
         android:padding="8dp"
         android:layout_marginTop="16dp"
         app:layout_constraintTop_toBottomOf="@+id/tvDate"
-        app:layout_constraintBottom_toTopOf="@+id/btnSave"/>
+        app:layout_constraintBottom_toTopOf="@+id/ivPreview"/>
 
-    <!-- 4. 保存按钮 (ID必须是 btnSave) -->
+    <!-- 4. 图片预览区 (默认隐藏，代码控制显示) -->
+    <ImageView
+        android:id="@+id/ivPreview"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp"
+        android:background="#EEEEEE"
+        app:layout_constraintBottom_toTopOf="@+id/mediaButtonsLayout"
+        app:layout_constraintStart_toStartOf="parent"/>
+
+    <!-- 5. 底部功能区容器 -->
+    <LinearLayout
+        android:id="@+id/mediaButtonsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnSave">
+
+        <!-- 添加图片按钮 -->
+        <ImageButton
+            android:id="@+id/btnAddImage"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="添加图片" />
+
+        <!-- 录音按钮 -->
+        <ImageButton
+            android:id="@+id/btnAddAudio"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="录音" />
+
+        <!-- 拍摄视频按钮 -->
+        <ImageButton
+            android:id="@+id/btnAddVideo"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="拍摄视频" />
+    </LinearLayout>
+
+    <!-- 6. 保存按钮 -->
     <Button
         android:id="@+id/btnSave"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="保 存"
+        android:text="保 存 日 记"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent" />
 

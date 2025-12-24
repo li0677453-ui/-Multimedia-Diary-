@@ -30,8 +30,13 @@ class DiaryListFragment : Fragment() {
         recyclerView.adapter = diaryAdapter
         recyclerView.layoutManager = LinearLayoutManager(context)
 
+        // 默认显示所有日记
         viewModel.allDiaries.observe(viewLifecycleOwner) { diaries ->
-            diaries?.let { diaryAdapter.submitList(it) }
+            // 这里加个判断，只有当搜索框为空时才更新，防止冲突
+            val searchView = view.findViewById<SearchView>(R.id.searchView)
+            if (searchView.query.isNullOrEmpty()) {
+                diaryAdapter.submitList(diaries)
+            }
         }
 
         val fab = view.findViewById<FloatingActionButton>(R.id.fabAddDiary)
@@ -42,13 +47,19 @@ class DiaryListFragment : Fragment() {
         val searchView = view.findViewById<SearchView>(R.id.searchView)
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
+
             override fun onQueryTextChange(newText: String?): Boolean {
                 if (newText.isNullOrBlank()) {
+                    // 1. 如果搜索框为空，重新观察所有数据
                     viewModel.allDiaries.observe(viewLifecycleOwner) { diaries ->
-                        diaries?.let { diaryAdapter.submitList(it) }
+                        diaryAdapter.submitList(diaries)
+                    }
+                } else {
+                    // 2. 如果有搜索内容，调用 ViewModel 的搜索方法
+                    viewModel.searchDiaries(newText).observe(viewLifecycleOwner) { diaries ->
+                        diaryAdapter.submitList(diaries)
                     }
                 }
-                // 搜索逻辑预留
                 return true
             }
         })

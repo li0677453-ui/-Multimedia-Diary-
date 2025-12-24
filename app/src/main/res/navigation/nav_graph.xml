@@ -13,6 +13,12 @@
         <action
             android:id="@+id/action_diaryListFragment_to_editDiaryFragment"
             app:destination="@id/editDiaryFragment" />
+        <action
+            android:id="@+id/action_diaryListFragment_to_editDiaryFragment2"
+            app:destination="@id/editDiaryFragment" />
+        <action
+            android:id="@+id/action_diaryListFragment_to_editDiaryFragment3"
+            app:destination="@id/editDiaryFragment" />
     </fragment>
     <fragment
         android:id="@+id/editDiaryFragment"

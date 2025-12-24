@@ -1,59 +1,58 @@
-package com.example.mydiaryapp
+package com.example.mydiaryapp // ⚠️ 你的包名
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.SearchView
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.example.mydiaryapp.viewmodel.DiaryViewModel
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [DiaryListFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class DiaryListFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    // 拿到 ViewModel，用于获取数据
+    private val viewModel: DiaryViewModel by viewModels()
+    private lateinit var diaryAdapter: DiaryAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
+        // 加载我们之前画好的布局
         return inflater.inflate(R.layout.fragment_diary_list, container, false)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment DiaryListFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            DiaryListFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // 1. 初始化列表 (RecyclerView)
+        val recyclerView = view.findViewById<RecyclerView>(R.id.rvDiaryList)
+        diaryAdapter = DiaryAdapter()
+        recyclerView.adapter = diaryAdapter
+        recyclerView.layoutManager = LinearLayoutManager(context)
+
+        // 2. 观察数据变化 (一旦数据库有新日记，这里就会自动刷新)
+        viewModel.allDiaries.observe(viewLifecycleOwner) { diaries ->
+            diaries?.let { diaryAdapter.submitList(it) }
+        }
+
+        // 3. 【关键】设置 + 号按钮的点击跳转
+        val fab = view.findViewById<FloatingActionButton>(R.id.fabAddDiary)
+        fab.setOnClickListener {
+            // 这里执行跳转动作，必须要和导航图里的连线 ID 一致
+            findNavController().navigate(R.id.action_diaryListFragment_to_editDiaryFragment)
+        }
+
+        // 4. 设置搜索框 (暂时先放个空的监听器，防止报错)
+        val searchView = view.findViewById<SearchView>(R.id.searchView)
+        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean = false
+            override fun onQueryTextChange(newText: String?): Boolean = true
+        })
     }
 }

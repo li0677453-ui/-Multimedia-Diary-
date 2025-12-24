@@ -1,14 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DiaryListFragment">
+    android:background="#F0F4F7">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <!-- 1. 搜索框 (ID必须是 searchView) -->
+    <SearchView
+        android:id="@+id/searchView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:queryHint="搜索日记..."
+        android:iconifiedByDefault="false"
+        android:layout_margin="8dp"
+        android:background="@android:drawable/editbox_background_normal"
+        app:layout_constraintTop_toTopOf="parent"/>
 
-</FrameLayout>
+    <!-- 2. 列表 (ID必须是 rvDiaryList) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvDiaryList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:paddingVertical="4dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@+id/searchView"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- 3. 添加按钮 (ID必须是 fabAddDiary) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddDiary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:src="@android:drawable/ic_input_add"
+        app:tint="@android:color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="添加新日记" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

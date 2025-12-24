@@ -1,59 +1,80 @@
-package com.example.mydiaryapp
+package com.example.mydiaryapp // ✅ 包名正确
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
+import com.example.mydiaryapp.data.DiaryEntry        // ✅ 引用正确
+import com.example.mydiaryapp.viewmodel.DiaryViewModel // ✅ 引用正确
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [EditDiaryFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class EditDiaryFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private val viewModel: DiaryViewModel by viewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
+        // 加载布局
         return inflater.inflate(R.layout.fragment_edit_diary, container, false)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment EditDiaryFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            EditDiaryFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // 1. 绑定控件
+        val etTitle = view.findViewById<EditText>(R.id.etTitle)
+        val etContent = view.findViewById<EditText>(R.id.etContent)
+        val tvDate = view.findViewById<TextView>(R.id.tvDate)
+        val btnSave = view.findViewById<Button>(R.id.btnSave)
+
+        // 2. 设置当前时间
+        val currentTime = System.currentTimeMillis()
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())
+        tvDate.text = dateFormat.format(Date(currentTime))
+
+        // 3. 保存按钮点击事件
+        btnSave.setOnClickListener {
+            val title = etTitle.text.toString().trim()
+            val content = etContent.text.toString().trim()
+
+            // 非空校验
+            if (title.isEmpty()) {
+                Toast.makeText(context, "请输入标题", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+
+            if (content.isEmpty()) {
+                Toast.makeText(context, "写点内容吧", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            // 创建日记对象 (多媒体路径暂时留空 null)
+            val newDiary = DiaryEntry(
+                title = title,
+                content = content,
+                imagePath = null,
+                audioPath = null,
+                videoPath = null,
+                timestamp = currentTime
+            )
+
+            // 存入数据库
+            viewModel.insert(newDiary)
+
+            // 提示并返回列表页
+            Toast.makeText(context, "保存成功", Toast.LENGTH_SHORT).show()
+            findNavController().popBackStack()
+        }
     }
 }

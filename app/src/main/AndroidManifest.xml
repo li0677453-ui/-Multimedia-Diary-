@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ✅ 新增：录音权限 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -11,11 +14,12 @@
         android:theme="@style/Theme.MyDiaryApp"
         tools:targetApi="31">
 
-        <!-- Activity 声明在这里，保持不变 -->
+        <!-- 主页 (由 Splash 跳转过来) -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
 
+        <!-- 启动页 (App 入口) -->
         <activity
             android:name=".SplashActivity"
             android:exported="true">
